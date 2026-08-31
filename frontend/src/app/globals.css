@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens for Boru Ramen. ONE bold accent, a warm vermillion-red
+ * (the color of a ramen-ya's noren curtain or paper lantern, not a generic
+ * "brand red"), plus a muted brass/gold as a strictly secondary support
+ * tone for badges and fine details. Background is a deep, warm cream
+ * (not stark white), with near-black warm charcoal text. `--ink` is a
+ * small, deliberately dark accent used only in isolated spots (photo
+ * placeholders, the empty-cart icon), not a section background anywhere.
+ */
+:root {
+  --background: #f6f0e4;
+  --foreground: #1b1712;
+  --muted: #6e6255;
+  --border: #e2d6c3;
+  --surface: #fffcf6;
+
+  --accent: #c1391c;
+  --accent-hover: #9e2d15;
+  --accent-foreground: #fff7f2;
+
+  /* Secondary support tone only — badges, dividers, fine details. */
+  --gold: #a9803c;
+  --gold-foreground: #2b2110;
+
+  /* Reserved for small deliberately-dark moments (hero), not the whole
+     site — see the comment above. */
+  --ink: #141110;
+  --ink-foreground: #f2e9d8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  /* A fine paper-grain texture — the difference between a flat digital
+     fill and something that reads like it has actual material behind it.
+     Kept subtle on purpose: texture, not decoration. */
+  background-image: radial-gradient(
+    rgba(27, 23, 18, 0.045) 0.6px,
+    transparent 0.6px
+  );
+  background-size: 3px 3px;
+}
+
+/* One consistent, on-brand focus indicator for every text input, select,
+   and textarea site-wide — set globally rather than repeated per-form so
+   it can't drift out of sync across the many small forms in checkout,
+   admin, reservations, etc. Individual components still set their own
+   `outline-none` + `focus:border-accent`; this just adds the ring. */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
+}
